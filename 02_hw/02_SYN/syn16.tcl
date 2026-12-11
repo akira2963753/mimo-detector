@@ -50,7 +50,7 @@ sh mkdir -p Report
 ############################################
 # import design
 ############################################
-set DESIGN "CHE"
+set DESIGN ""
 
 analyze -f sverilog -vcs "-f file.f"
 elaborate $DESIGN

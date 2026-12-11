@@ -1,7 +1,13 @@
-% SIM_COMPLEXITY  Average Visited Nodes vs. SNR (12..28 dB)
+﻿% SIM_COMPLEXITY  Average Visited Nodes vs. SNR (12..28 dB)
 %                 Compares DF-SD and Best-First (Standard QR vs. Sorted QR)
 
 clear; clc; close all;
+
+% --- paths (relative to this file) ---
+sw_dir  = fileparts(mfilename('fullpath'));
+addpath(fullfile(sw_dir, 'algos'));
+fig_dir = fullfile(sw_dir, '..', '00_report', 'figs');
+if ~exist(fig_dir, 'dir'), mkdir(fig_dir); end
 
 c = psk16();
 rng(42);
@@ -53,7 +59,8 @@ for s = 1:n_snr
             snr_db, nodes_df_qr(s), nodes_df_sq(s), nodes_bf_qr(s), nodes_bf_sq(s), maxq_bf_sq(s));
 end
 
-save('complexity_results.mat', 'SNR_dB_list', 'nodes_df_qr', 'nodes_df_sq', ...
+if ~exist(fullfile(sw_dir, 'src'), 'dir'), mkdir(fullfile(sw_dir, 'src')); end
+save(fullfile(sw_dir, 'src', 'complexity_results.mat'), 'SNR_dB_list', 'nodes_df_qr', 'nodes_df_sq', ...
      'nodes_bf_qr', 'nodes_bf_sq', 'maxq_bf_sq', 'N_ch');
 
 %% Plot using finalized IEEE style (1120x480, 2-dB ticks, 1.5pt black marker edges)
@@ -113,8 +120,8 @@ lgd.Position = [ax_pos(1) + ax_pos(3) - lgd_pos(3) - 0.018, ...
                 ax_pos(2) + ax_pos(4) - lgd_pos(4) - 0.025, ...
                 lgd_pos(3), lgd_pos(4)];
 
-exportgraphics(fig, 'complexity_vs_snr.png', 'Resolution', 300);
-fprintf('\nSaved 300-DPI complexity plot to 01_sw/complexity_vs_snr.png\n');
+exportgraphics(fig, fullfile(fig_dir, 'complexity_vs_snr.png'), 'Resolution', 300);
+fprintf('\nSaved 300-DPI complexity plot to 00_report/figs/complexity_vs_snr.png\n');
 
 function h_leg = plot_crisp(ax, x, y, line_col, mk, mk_sz, face_col, edge_col, disp_name)
     plot(ax, x, y, '-', 'Color', line_col, 'LineWidth', 2.0, 'HandleVisibility', 'off');
